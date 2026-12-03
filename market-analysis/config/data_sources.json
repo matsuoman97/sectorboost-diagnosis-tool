@@ -1,0 +1,30 @@
+{
+  "_verified_at_jst": "2026-12-03T16:25",
+  "_env": "Claude Code cloud session, environment 'market-analysis' (allowlist below). Default environment blocks all of these.",
+  "working": {
+    "yahoo_chart": {"host": "query1.finance.yahoo.com", "key": false,
+      "intervals": "1m(≈5-7d), 5m/15m/30m(60d), 60m(730d), 1d, 1wk; 4h built from 1h",
+      "realtime": "FX (JPY=X) and crypto ≈ realtime; CME/COMEX futures (NIY=F, NKD=F, GC=F, NQ=F, ES=F, CL=F) ≈10 min delayed; ^N225 only during OSA hours",
+      "limits": "Unofficial endpoint, no SLA, may change or rate-limit. Personal research use.", "bid_ask": false},
+    "binance_public": {"host": "data-api.binance.vision", "key": false,
+      "intervals": "1m..1w incl 4h, 1000 bars/request", "realtime": "yes", "bid_ask": true,
+      "symbols": "BTCUSDT, PAXGUSDT (gold token proxy)"},
+    "coinbase_exchange": {"host": "api.exchange.coinbase.com", "key": false, "realtime": "yes", "bid_ask": true, "symbols": "BTC-USD"},
+    "ff_calendar": {"host": "nfs.faireconomy.media", "key": false,
+      "content": "this week's events with impact/forecast/previous. NO actual results."},
+    "fred": {"host": "fred.stlouisfed.org", "key": false, "content": "daily yields DGS2, DGS10, real yield DFII10 (1-day lag)"}
+  },
+  "allowed_but_needs_key": {
+    "oanda_v20_practice": {"host": "api-fxpractice.oanda.com", "status": "HTTP 401 without token (reachable)",
+      "why": "real-time bid/ask + candles for USD_JPY, XAU_USD, JP225_USD CFD — closest free match to a CFD broker",
+      "todo": "check if a Japan resident can open a free practice account that issues a v20 token; then add token as a network secret (never in chat)"}
+  },
+  "blocked_or_not_tested": {
+    "stooq": "404 on tested URL",
+    "twelve_data": "not in allowlist; free tier reportedly 800 req/day — unverified",
+    "alpha_vantage": "not in allowlist; free tier very small — unverified",
+    "tradingview": "no public data API; scraping against ToS — not used",
+    "investing_com": "no public API; scraping against ToS — not used",
+    "vantage_mt5": "no access from cloud. MT5 Python API runs only on Windows next to the terminal."
+  }
+}

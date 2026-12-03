@@ -1,0 +1,9 @@
+{
+  "_note": "User-reported only. Not synced with the Vantage account.",
+  "positions": [],
+  "closed_reference": [
+    {"instrument": "NIKKEI225 CFD (Vantage)", "side": "short", "entry": 61262.35, "lots": 60,
+     "closed_at": "breakeven (user-reported)", "date": "2026-12-02/03",
+     "source": "user report of a ChatGPT-led trade; numbers not independently verified"}
+  ]
+}

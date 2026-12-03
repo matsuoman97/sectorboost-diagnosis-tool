@@ -1,0 +1,46 @@
+{
+  "_note": "Proxies are NOT the Vantage price. Vantage CFD prices differ by spread, financing, and (for NIKKEI) futures basis. Always label which source a number came from.",
+  "NIKKEI225": {
+    "vantage_symbol": "NIKKEI225 (CFD, confirm exact name/contract size in MT5)",
+    "proxies": [
+      {"source": "yahoo", "symbol": "NIY=F", "what": "CME Nikkei 225 Yen futures", "delay_min": 10},
+      {"source": "yahoo", "symbol": "NKD=F", "what": "CME Nikkei 225 USD futures", "delay_min": 10},
+      {"source": "yahoo", "symbol": "^N225", "what": "Nikkei 225 cash index (OSA hours only)", "delay_min": 0}
+    ],
+    "max_lag_min_1m": 15,
+    "differences_vs_vantage": "CFD is usually priced off the front futures contract or a fair-value adjusted cash price; futures roll at SQ; CFD has overnight financing and its own spread and hours."
+  },
+  "XAUUSD": {
+    "vantage_symbol": "XAUUSD",
+    "proxies": [
+      {"source": "binance", "symbol": "PAXGUSDT", "what": "PAX Gold token (1 troy oz backed). Real-time but trades at its own premium/discount to spot", "delay_min": 0},
+      {"source": "yahoo", "symbol": "GC=F", "what": "COMEX gold front-month futures (contango vs spot)", "delay_min": 10}
+    ],
+    "max_lag_min_1m": 15,
+    "differences_vs_vantage": "No free real-time spot XAUUSD found yet. Futures trade above spot by carry; PAXG has its own basis. OANDA demo API (XAU_USD) is the planned fix."
+  },
+  "USDJPY": {
+    "vantage_symbol": "USDJPY",
+    "proxies": [
+      {"source": "yahoo", "symbol": "JPY=X", "what": "Yahoo FX composite (no volume, mid-ish quote)", "delay_min": 0}
+    ],
+    "max_lag_min_1m": 5,
+    "differences_vs_vantage": "Composite quote, no bid/ask, volume=0. Differences of a few pips vs Vantage are expected."
+  },
+  "BTCUSD": {
+    "vantage_symbol": "BTCUSD (CFD)",
+    "proxies": [
+      {"source": "coinbase", "symbol": "BTC-USD", "what": "Coinbase spot USD", "delay_min": 0},
+      {"source": "binance", "symbol": "BTCUSDT", "what": "Binance spot USDT (USDT not exactly USD)", "delay_min": 0},
+      {"source": "yahoo", "symbol": "BTC-USD", "what": "Yahoo crypto composite", "delay_min": 0}
+    ],
+    "max_lag_min_1m": 5,
+    "differences_vs_vantage": "CFD spread and weekend pricing differ from exchanges."
+  },
+  "related": {
+    "NQ=F": "NASDAQ100 futures", "ES=F": "S&P500 futures", "YM=F": "Dow futures",
+    "^SOX": "SOX semiconductor index (cash hours only)", "^TNX": "US 10y yield, percent (CBOE, intraday)",
+    "DX-Y.NYB": "Dollar index", "^VIX": "VIX", "CL=F": "WTI", "BZ=F": "Brent",
+    "FRED:DGS2": "US 2y yield (daily)", "FRED:DGS10": "US 10y yield (daily)", "FRED:DFII10": "US 10y real yield (daily)"
+  }
+}

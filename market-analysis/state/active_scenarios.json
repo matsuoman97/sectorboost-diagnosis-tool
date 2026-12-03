@@ -1,0 +1,4 @@
+{
+  "_note": "No base scenario set yet. First analysis session creates them. Each entry: instrument, set_at_jst, timeframe, horizon_end_jst, direction, basis, key_levels, invalidation, events, confidence, prediction_id.",
+  "scenarios": {}
+}
